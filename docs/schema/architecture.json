@@ -1451,6 +1451,28 @@
               "enum": ["float"]
             }
           }
+        },
+        {
+          "description": "Vector registers",
+          "type": "object",
+          "required": ["type"],
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": ["v_registers"]
+            }
+          }
+        },
+        {
+          "description": "Control State registers",
+          "type": "object",
+          "required": ["type"],
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": ["csr_registers"]
+            }
+          }
         }
       ],
       "required": ["name", "registers"],

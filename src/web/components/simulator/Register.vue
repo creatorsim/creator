@@ -166,6 +166,8 @@ export default defineComponent({
                 2n ** BigInt(this.register.nbits)
               ).toString(10);
             }
+          } else if (this.type === "v_registers") { 
+            break;
           } else if (!this.double_precision) {
             ret = float2int_v2(bi_BigIntTofloat(this.register.value));
           } else {
@@ -176,6 +178,8 @@ export default defineComponent({
         case "unsigned":
           if (this.type === "ctrl" || this.type === "int") {
             ret = parseInt(this.register.value.toString(10), 10) >>> 0;
+          } else if (this.type === "v_registers") { 
+            break;
           } else if (!this.double_precision) {
             ret = float2int_v2(bi_BigIntTofloat(this.register.value)) >>> 0;
           } else {
@@ -188,6 +192,8 @@ export default defineComponent({
             ret = hex2float(
               "0x" + this.register.value.toString(16).padStart(8, "0"),
             );
+          } else if (this.type === "v_registers") { 
+            break;
           } else {
             ret = bi_BigIntTofloat(this.register.value);
           }
@@ -199,6 +205,8 @@ export default defineComponent({
             ret = hex2double(
               "0x" + this.register.value.toString(16).padStart(16, "0"),
             );
+          } else if (this.type === "v_registers") { 
+            break;
           } else {
             ret = bi_BigIntTodouble(this.register.value);
           }
@@ -217,6 +225,8 @@ export default defineComponent({
             ret = this.register.value
               .toString(2)
               .padStart(this.register.nbits, "0");
+          } else if (this.type === "v_registers") { 
+            break;
           } else if (this.double_precision !== null) {
             ret = float2bin(bi_BigIntTofloat(this.register.value));
           } else {

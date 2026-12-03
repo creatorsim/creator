@@ -737,7 +737,7 @@ register_files:
           - write
   - name: Vectorial registers
     type: v_registers
-    double_precision: true
+    double_precision: false
     registers:
       - name:
           - v0
