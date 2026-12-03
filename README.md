@@ -39,9 +39,10 @@
   
   |                              | URL                                             |
   |:----------------------------:|:-----------------------------------------------:|
-  | :clipboard:Source Code       | https://github.com/creatorsim/creator           |
+  | :clipboard: Source Code      | https://github.com/creatorsim/creator           |
   | :hammer: Assembler           | https://github.com/creatorsim/creator-assembler |
   | :microscope: Nightly Build   | https://github.com/creatorsim/creator-beta      |
+  | :memo: Checker               | https://github.com/creatorsim/creator-checker   |
   
   <h3 align="center">Supported Internet Browsers</h3>
   
@@ -591,7 +592,7 @@
   <h2 align="center">Developing CREATOR</h2>
 </div>
 
-See [`docs/dev.md`](https://github.com/creatorsim/creator/blob/master/docs/BUILD.md).
+See [`CREATOR Wiki - Development Guide`](https://creatorsim.github.io/creator-wiki/development/setup.html).
 
 
 
