@@ -476,8 +476,8 @@ export default defineComponent({
       </p>
 
       <b-alert show variant="warning" v-if="validSymbols.length === 0">
-        No subroutines have been exported. For more information, please visit
-        the
+        No subroutines have been exported (unused .globl directive). For more
+        information, please visit the
         <a
           href="https://creatorsim.github.io/creator-wiki/web/library.html"
           target="_blank"
