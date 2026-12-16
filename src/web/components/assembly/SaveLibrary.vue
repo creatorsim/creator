@@ -73,7 +73,6 @@ export default defineComponent({
   },
 
   methods: {
-
     concatHexStrings(hexStrings: string[]): string {
       return hexStrings
         .map(hex => (hex.startsWith("0x") ? hex.slice(2) : hex))
@@ -114,10 +113,7 @@ export default defineComponent({
         }
 
         // Add symbol if instruction has a global label
-        if (
-          instruction.Label.length > 0 &&
-          instruction.globl === true
-        ) {
+        if (instruction.Label.length > 0 && instruction.globl === true) {
           const addr = parseInt(instruction.Address, 16);
 
           for (const label of instruction.Label) {
@@ -159,7 +155,7 @@ export default defineComponent({
       // Check if architecture uses Creator assembler
       if (
         !architecture?.config?.assemblers?.some(
-          (a: any) => (a.name === "CreatorAssembler" || a.name === "Sail"),
+          (a: any) => a.name === "CreatorAssembler" || a.name === "Sail",
         )
       ) {
         show_notification(
@@ -202,7 +198,7 @@ export default defineComponent({
      */
     async handleShown() {
       // Compile as library
-      if (!this.compiler?.includes("SRV")){
+      if (!this.compiler?.includes("SRV")) {
         const compiled = await this.compileAsLibrary();
         if (!compiled) {
           // Close modal if compilation failed
@@ -212,16 +208,24 @@ export default defineComponent({
           this.prepareLibrary();
         }
       } else {
-        if (outfile !== null) { // preparamos la librería
-          if (instructions.findIndex(ins => ins.Label.includes("main")) !== -1) {
-            show_notification("Your library code does not have to contain main function", "danger");
-            this.hideModal();  
+        if (outfile !== null) {
+          // preparamos la librería
+          if (
+            instructions.findIndex(ins => ins.Label.includes("main")) !== -1
+          ) {
+            show_notification(
+              "Your library code does not have to contain main function",
+              "danger",
+            );
+            this.hideModal();
           }
         } else {
-          show_notification("You must to compile the library before save it", "danger");
+          show_notification(
+            "You must to compile the library before save it",
+            "danger",
+          );
           this.hideModal();
         }
-
       }
     },
 
@@ -230,10 +234,8 @@ export default defineComponent({
      */
     handleOk(evt: any) {
       evt.preventDefault();
-      if (this.compiler?.includes("SRV"))
-        this.library_save_sail();
-      else 
-        this.library_save();
+      if (this.compiler?.includes("SRV")) this.library_save_sail();
+      else this.library_save();
     },
 
     /**
@@ -387,18 +389,15 @@ export default defineComponent({
 
       // Modal will auto-close after this method completes
     },
-    library_save_sail(){
+    library_save_sail() {
       // Check the library name
       let fileNameToSaveAs;
-      if (this.name_binary_save === "")
-        fileNameToSaveAs = "lib.o";
-      else 
-        fileNameToSaveAs = this.name_binary_save + ".o";
+      if (this.name_binary_save === "") fileNameToSaveAs = "lib.o";
+      else fileNameToSaveAs = this.name_binary_save + ".o";
 
       // Download the library
-      if (outfile !== null){
-
-        const blob = new Blob([outfile], {type: "application/octet-stream"});
+      if (outfile !== null) {
+        const blob = new Blob([outfile], { type: "application/octet-stream" });
 
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
@@ -411,7 +410,6 @@ export default defineComponent({
         URL.revokeObjectURL(url);
         show_notification("Library saved successfully", "success");
       }
-
     },
 
     /**
@@ -464,7 +462,8 @@ export default defineComponent({
           title="File name"
         />
         <small class="form-text text-muted"
-          >File will be saved as {{ name_binary_save || "library" }} {{ (compiler?.includes("SRV")) ? ".o" : ".yml" }}</small
+          >File will be saved as {{ name_binary_save || "library" }}
+          {{ compiler?.includes("SRV") ? ".o" : ".yml" }}</small
         >
       </b-form-group>
       <hr class="my-4" />
@@ -475,6 +474,17 @@ export default defineComponent({
       <p class="text-muted small mb-3">
         Configure optional help documentation for each exported symbol.
       </p>
+
+      <b-alert show variant="warning" v-if="validSymbols.length === 0">
+        No subroutines have been exported (unused .globl directive). For more
+        information, please visit the
+        <a
+          href="https://creatorsim.github.io/creator-wiki/web/library.html"
+          target="_blank"
+          >documentation</a
+        >.
+      </b-alert>
+
       <b-card
         v-for="symbol in validSymbols"
         :key="symbol.name"
